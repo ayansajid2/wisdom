@@ -1,4 +1,59 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Article – Wisdom</title><link rel="stylesheet" href="assets/style.css"></head><body><nav><a class="logo" href="index.html">🦉 <span>WIS</span>DOM</a><ul><li><a href="index.html">Home</a></li><li><a href="index.html#cats">Categories</a></li><li><a href="index.html#articles">Articles</a></li><li><a href="index.html#about">About</a></li><li><a href="write.html">✍️ Write</a></li></ul></nav><main class="post" id="post"></main><footer>© 2026 Wisdom · Built with care</footer><script src="assets/articles.js"></script><script src="assets/app.js"></script><script>
-const id=new URLSearchParams(location.search).get("id");const items=[...(window.WISDOM_ARTICLES||[]),...JSON.parse(localStorage.getItem("wisdom_custom_articles")||"[]")];const a=items.find(x=>x.id===id)||items[0];const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const post=document.getElementById("post");document.title=a.title+" – Wisdom";post.innerHTML=`<div class="crumbs"><a href="index.html">Home</a> › <a href="index.html#articles">Articles</a> › ${esc(a.category)}</div><span class="kicker">${esc(a.category)}</span> <span class="badge">Community</span><h1>${esc(a.title)}</h1><div class="byline"><span>By ${esc(a.author)}</span><span>${esc(a.date)}</span><span>3 min read</span></div><div class="cover" style="background:#e0f7f4">${a.icon||"📝"}</div><p class="lede">${esc(a.summary)}</p><article class="prose">${(a.body||"").split(/\\n\\n/).map(p=>`<p>${esc(p)}</p>`).join("")}</article><div class="chips">${(a.tags||[]).map(t=>`<span class="chip">#${esc(t)}</span>`).join("")}</div><div class="author"><b>${esc(a.author)}</b><span>Sharing stories and perspectives with Wisdom readers.</span></div><div class="note">This is a community article. It was published without editorial review, and the views expressed are the author’s own.</div><div class="share"><span>Share this article:</span><button id="copy">Copy link</button><a target="_blank" href="https://wa.me/?text=${encodeURIComponent(a.title+" "+location.href)}">WhatsApp</a><a target="_blank" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(location.href)}">X</a></div><a class="btn back" href="index.html#articles">← Back to all articles</a>`;
-document.getElementById("copy").onclick=async()=>{await navigator.clipboard.writeText(location.href);document.getElementById("copy").textContent="Copied!"};
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Article – Wisdom Pakistan</title>
+<meta name="description" content="This article has moved to a new address on Wisdom Pakistan. You will be redirected to its new page.">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Article – Wisdom Pakistan">
+<meta property="og:description" content="This article has moved to a new address on Wisdom Pakistan.">
+<meta property="og:url" content="https://wisdom-pk.com/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://wisdom-pk.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+var SLUGS={"cop31":"cop31-antalya-climate-summit-35-by-35-pledge","starlink":"starlink-pakistan-satellite-internet-rules","policy-rate":"pakistan-policy-rate-12-percent-october-2026","sports-value":"true-value-of-sports","truck-art":"pakistan-truck-art","cricket-tour":"england-cricket-tour-2026-odi-t20","midterms":"us-midterm-elections-2026-vote-count-explained","melbourne-cup":"melbourne-cup-2026-winner-point-of-law","ai-controls":"ai-export-controls-fable-5-mythos-5","gold-dollar":"gold-silver-dollar-price-pakistan-explained"};
+var id=new URLSearchParams(location.search).get("id");
+if(id && SLUGS[id]){ location.replace("articles/"+SLUGS[id]+".html"); }
+</script>
+</head>
+<body>
+<nav><a class="logo" href="index.html">🦉 <span>WIS</span>DOM</a><ul><li><a href="index.html">Home</a></li><li><a href="index.html#cats">Categories</a></li><li><a href="index.html#articles">Articles</a></li><li><a href="index.html#about">About</a></li><li><a href="write.html">✍️ Write</a></li></ul></nav>
+<main class="post" id="post">
+<div class="crumbs"><a href="index.html">Home</a> › Article</div>
+<h1>This article has moved</h1>
+<p class="lede">Wisdom's articles now live at clean, permanent addresses. If you are not redirected automatically, please choose the article below or return to the homepage.</p>
+<p><a class="btn" href="index.html#articles">← Back to all articles</a></p>
+<div class="related"><h2>All articles</h2><ul>
+<li><a href="articles/cop31-antalya-climate-summit-35-by-35-pledge.html">COP31 Opens in Antalya: The 35-by-35 Pledge and the Fight Over Finance</a></li>
+<li><a href="articles/starlink-pakistan-satellite-internet-rules.html">Starlink's Pakistan Countdown: What the Satellite Internet Rules Mean</a></li>
+<li><a href="articles/pakistan-policy-rate-12-percent-october-2026.html">Pakistan's 12% Policy Rate: What the October Hike Means for Borrowers and Savers</a></li>
+<li><a href="articles/true-value-of-sports.html">The True Value of Sports</a></li>
+<li><a href="articles/pakistan-truck-art.html">Pakistan Truck Art</a></li>
+<li><a href="articles/england-cricket-tour-2026-odi-t20.html">England Cricket Tour</a></li>
+<li><a href="articles/us-midterm-elections-2026-vote-count-explained.html">US Midterm Elections</a></li>
+<li><a href="articles/melbourne-cup-2026-winner-point-of-law.html">Melbourne Cup Winner</a></li>
+<li><a href="articles/ai-export-controls-fable-5-mythos-5.html">AI and Export Controls</a></li>
+<li><a href="articles/gold-silver-dollar-price-pakistan-explained.html">Gold, Silver &amp; Dollar</a></li>
+</ul></div>
+<p style="color:var(--muted);font-size:14px">Note: articles written through the Write page and saved only in your browser (localStorage) still open here, as before — they are rendered by JavaScript below. Only the 10 editorial articles above have permanent, indexable pages.</p>
+</main>
+<footer>© 2026 Wisdom · Built with care</footer>
+<script src="assets/articles.js"></script><script src="assets/app.js"></script><script>
+(function(){
+  var id=new URLSearchParams(location.search).get("id");
+  if(!id) return;
+  var SLUGS={"cop31":1,"starlink":1,"policy-rate":1,"sports-value":1,"truck-art":1,"cricket-tour":1,"midterms":1,"melbourne-cup":1,"ai-controls":1,"gold-dollar":1};
+  if(SLUGS[id]) return; // already redirected in head
+  var items=[...(window.WISDOM_ARTICLES||[]),...JSON.parse(localStorage.getItem("wisdom_custom_articles")||"[]")];
+  var a=items.find(function(x){return x.id===id});
+  if(!a) return;
+  var esc=function(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  document.title=a.title+" – Wisdom";
+  document.getElementById("post").innerHTML='<div class="crumbs"><a href="index.html">Home</a> › <a href="index.html#articles">Articles</a> › '+esc(a.category)+'</div><span class="kicker">'+esc(a.category)+'</span> <span class="badge">Community</span><h1>'+esc(a.title)+'</h1><div class="byline"><span>By '+esc(a.author)+'</span><span>'+esc(a.date)+'</span></div><p class="lede">'+esc(a.summary)+'</p><article class="prose">'+(a.body||"").split(/\n\n/).map(function(p){return "<p>"+esc(p)+"</p>"}).join("")+'</article><div class="note">This is a community article saved in this browser only. It was published without editorial review.</div><a class="btn back" href="index.html#articles">← Back to all articles</a>';
+})();
+</script>
+</body></html>
