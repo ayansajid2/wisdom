@@ -9,7 +9,14 @@
  * publish anything — see scripts/publish-submission.md and ADMIN.md.
  *
  * Usage:
- *   node scripts/build-article-from-issue.js --issue <file.json> [--site <dir>] [--date YYYY-MM-DD] [--slug <slug>] [--dry-run]
+ *   node scripts/build-article-from-issue.js --issue <file.json> [--site <dir>] [--date YYYY-MM-DD] [--slug <slug>] [--image <path-or-url>] [--dry-run]
+ *
+ * Optional image: pass --image assets/images/<slug>.jpg (a local file already
+ * placed in the site, the normal case) or an "image" field in the issue JSON.
+ * The generated page then uses it as the hero photo, og:image and JSON-LD
+ * image, and the articles.js entry + index card carry it too. With no image
+ * the page keeps the previous behaviour (typographic cover, favicon og:image,
+ * twitter summary card) — nothing else changes.
  *
  * Input file — one of:
  *   (a) the structured JSON from the issue body (the ```json block that
@@ -53,13 +60,14 @@ const { slugify, isValidSlug } = require('../api/lib/slug');
 const SITE_URL = 'https://wisdom-pk.com';
 
 function parseArgs(argv) {
-  const out = { site: path.join(__dirname, '..'), date: null, slug: null, dryRun: false, issue: null };
+  const out = { site: path.join(__dirname, '..'), date: null, slug: null, dryRun: false, issue: null, image: null };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--issue') out.issue = argv[++i];
     else if (a === '--site') out.site = argv[++i];
     else if (a === '--date') out.date = argv[++i];
     else if (a === '--slug') out.slug = argv[++i];
+    else if (a === '--image') out.image = argv[++i];
     else if (a === '--dry-run') out.dryRun = true;
     else if (a === '--help' || a === '-h') { console.log(USAGE); process.exit(0); }
     else { console.error(`Unknown argument: ${a}\n${USAGE}`); process.exit(2); }
@@ -67,7 +75,7 @@ function parseArgs(argv) {
   if (!out.issue) { console.error(`--issue <file.json> is required\n${USAGE}`); process.exit(2); }
   return out;
 }
-const USAGE = 'Usage: node scripts/build-article-from-issue.js --issue <file.json> [--site <dir>] [--date YYYY-MM-DD] [--slug <slug>] [--dry-run]';
+const USAGE = 'Usage: node scripts/build-article-from-issue.js --issue <file.json> [--site <dir>] [--date YYYY-MM-DD] [--slug <slug>] [--image <path-or-url>] [--dry-run]';
 
 function loadIssueData(file) {
   const raw = fs.readFileSync(file, 'utf8');
@@ -122,10 +130,24 @@ function existingArticles(siteDir) {
 
 function renderArticlePage(d) {
   // d: {title, author, category, summary, body, tags, language, slug,
-  //      datePublished, dateModified, icon, bg, takeaways, related}
+  //      datePublished, dateModified, icon, bg, takeaways, related,
+  //      image?, imageCredit?} — image is optional: a local site path
+  //      "assets/images/<slug>.jpg" or an absolute https:// URL.
   const url = `${SITE_URL}/articles/${d.slug}.html`;
   const esc = escapeHtml;
   const authorType = d.author === 'Wisdom Editorial' ? 'Organization' : 'Person';
+  // Resolve the image to a page-relative src and an absolute OG URL.
+  const imageAbs = d.image
+    ? (d.image.startsWith('http') ? d.image : `${SITE_URL}/${d.image.replace(/^\//, '')}`)
+    : null;
+  const imageSrc = d.image
+    ? (d.image.startsWith('http') ? d.image : `../${d.image.replace(/^\//, '')}`)
+    : null;
+  const ogImage = imageAbs || `${SITE_URL}/favicon.svg`;
+  const twitterCard = imageAbs ? 'summary_large_image' : 'summary';
+  const coverHtml = imageSrc
+    ? `<figure class="cover-photo"><img src="${esc(imageSrc)}" alt="${esc(d.title)}" width="1200" height="675" loading="eager" fetchpriority="high">${d.imageCredit ? `<figcaption>${esc(d.imageCredit)}</figcaption>` : ''}</figure>`
+    : `<div class="cover" style="background:${d.bg}">${d.icon}</div>`;
   const paragraphs = splitParagraphs(d.body);
   const prose = paragraphs.map((p) => {
     if (p.startsWith('## ')) return `<h2>${esc(p.slice(3).trim())}</h2>`;
@@ -147,6 +169,7 @@ function renderArticlePage(d) {
     publisher: { '@type': 'Organization', name: 'Wisdom Pakistan', url: `${SITE_URL}/` },
     articleSection: d.category, mainEntityOfPage: url, description: d.summary,
   };
+  if (imageAbs) jsonLd.image = imageAbs;
   const shareText = encodeURIComponent(d.title);
   return `<!doctype html>
 <html lang="en">
@@ -161,10 +184,11 @@ function renderArticlePage(d) {
 <meta property="og:title" content="${esc(d.title)}">
 <meta property="og:description" content="${esc(d.summary)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE_URL}/favicon.svg">
+<meta property="og:image" content="${ogImage}">
+${imageAbs ? `<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="675">` : ''}
 <meta property="article:published_time" content="${d.datePublished}">
 <meta property="article:section" content="${esc(d.category)}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="${twitterCard}">
 <meta name="twitter:title" content="${esc(d.title)}">
 <meta name="twitter:description" content="${esc(d.summary)}">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -180,7 +204,7 @@ ${JSON.stringify(jsonLd)}
 <span class="kicker">${esc(d.category)}</span> <span class="badge">Community</span>
 <h1>${esc(d.title)}</h1>
 <div class="byline"><span>By ${esc(d.author)}</span><span>${formatDisplayDate(d.datePublished)}</span><span>${readMinutes(wordCount(d.body))} min read</span></div>
-<div class="cover" style="background:${d.bg}">${d.icon}</div>
+${coverHtml}
 <p class="lede">${esc(d.summary)}</p>
 <article class="prose">
 ${prose}
@@ -247,9 +271,19 @@ function main() {
   const related = [...sameCat, ...other].slice(0, 3);
   const url = `${SITE_URL}/articles/${slug}.html`;
 
+  // Optional image: --image wins, else an "image" field in the issue JSON.
+  // Only a local site path (assets/images/…) or an absolute https:// URL
+  // is accepted — anything else is refused rather than hotlinked blindly.
+  const image = opts.image || cleaned.image || null;
+  if (image && !(image.startsWith('assets/images/') || image.startsWith('https://'))) {
+    console.error(`Invalid --image "${image}": use a local path like assets/images/<slug>.jpg or an absolute https:// URL.`);
+    process.exit(2);
+  }
+  const imageCredit = cleaned.imageCredit || null;
+
   const page = renderArticlePage({
     ...cleaned, slug, datePublished, dateModified,
-    icon: meta.icon, bg: meta.bg, takeaways, related,
+    icon: meta.icon, bg: meta.bg, takeaways, related, image, imageCredit,
   });
 
   const words = wordCount(cleaned.body);
@@ -258,6 +292,7 @@ function main() {
     `  Slug / URL: articles/${slug}.html — ${url}`,
     `  Dates: published ${datePublished}, modified ${dateModified}`,
     `  Body: ${words} words, ${readMinutes(words)} min read; takeaways: ${takeaways.length}; FAQ: ${takeaways.length ? 'yes (from summary/takeaways)' : 'no — body too short to support one'}`,
+    `  Image: ${image || 'none (typographic cover, favicon og:image)'}`,
     `  Related: ${related.map((r) => r.slug).join(', ') || 'none'}`,
     `  Files to write: articles/${slug}.html, assets/articles.js, assets/app.js, article.html, index.html, sitemap.xml`,
     `  After this: review the diff, commit + push to GitHub main, Vercel deploys, verify live, request indexing in Search Console for ${url}.`,
@@ -276,6 +311,7 @@ function main() {
   let articlesJs = fs.readFileSync(articlesJsPath, 'utf8');
   const entry = {
     id: slug, category: cleaned.category, icon: meta.icon,
+    ...(image ? { image } : {}),
     title: cleaned.title, author: cleaned.author,
     date: formatDisplayDate(datePublished), summary: cleaned.summary,
     body: paragraphs[0] || cleaned.summary,
@@ -322,7 +358,10 @@ function main() {
   // 7. index.html — new card at the top of the grid + count.
   const indexPath = path.join(siteDir, 'index.html');
   let indexHtml = fs.readFileSync(indexPath, 'utf8');
-  const card = `<a class="card" href="articles/${slug}.html"><div class="thumb" style="background:${meta.bg}"><span class="pill">${cleaned.category.toUpperCase()}</span>${meta.icon}</div><div class="cb"><h3>${escapeHtml(cleaned.title)}</h3><div class="by">By ${escapeHtml(cleaned.author)} · ${formatDisplayDate(datePublished)} <span class="badge">Community</span></div><p>${escapeHtml(cleaned.summary)}</p><div class="foot"><b>Free</b><span class="rd">Read Article →</span></div></div></a>\n`;
+  const thumb = image
+    ? `<div class="thumb thumb-photo"><span class="pill">${cleaned.category.toUpperCase()}</span><img src="${escapeHtml(image)}" alt="" width="1200" height="675" loading="lazy"></div>`
+    : `<div class="thumb" style="background:${meta.bg}"><span class="pill">${cleaned.category.toUpperCase()}</span>${meta.icon}</div>`;
+  const card = `<a class="card" href="articles/${slug}.html">${thumb}<div class="cb"><h3>${escapeHtml(cleaned.title)}</h3><div class="by">By ${escapeHtml(cleaned.author)} · ${formatDisplayDate(datePublished)} <span class="badge">Community</span></div><p>${escapeHtml(cleaned.summary)}</p><div class="foot"><b>Free</b><span class="rd">Read Article →</span></div></div></a>\n`;
   if (!indexHtml.includes(`articles/${slug}.html`)) {
     indexHtml = indexHtml.replace(/(<div class="grid" id="grid">\n)/, `$1${card}`);
     indexHtml = indexHtml.replace(/(<b id="total">)(\d+)(<\/b>)/, (m, a, n, b) => `${a}${Number(n) + 1}${b}`);

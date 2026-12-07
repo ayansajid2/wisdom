@@ -15,7 +15,10 @@ function card(a){
   const bg=CATBG[a.category]||CATBG.Other;
   const initial=(a.category||"W").charAt(0).toUpperCase();
   const mins=READMIN[a.id]||"4 min read";
-  return `<a class="card" href="${articleUrl(a)}"><div class="thumb thumb-type" style="background:${bg}"><span class="pill">${escapeHtml(a.category.toUpperCase())}</span><span class="thumb-initial" aria-hidden="true">${initial}</span><span class="thumb-word" aria-hidden="true">${escapeHtml(a.category)}</span></div><div class="cb"><h3>${escapeHtml(a.title)}</h3><div class="by">By ${escapeHtml(a.author||"Community")} · ${escapeHtml(a.date||"Today")} <span class="badge">Community</span></div><p>${escapeHtml(a.summary||"")}</p><div class="foot"><b>${mins}</b><span class="rd">Read Article →</span></div></div></a>`;
+  const thumb = a.image
+    ? `<div class="thumb thumb-photo"><span class="pill">${escapeHtml(a.category.toUpperCase())}</span><img src="${escapeHtml(a.image)}" alt="" width="1200" height="675" loading="lazy"></div>`
+    : `<div class="thumb thumb-type" style="background:${bg}"><span class="pill">${escapeHtml(a.category.toUpperCase())}</span><span class="thumb-initial" aria-hidden="true">${initial}</span><span class="thumb-word" aria-hidden="true">${escapeHtml(a.category)}</span></div>`;
+  return `<a class="card" href="${articleUrl(a)}">${thumb}<div class="cb"><h3>${escapeHtml(a.title)}</h3><div class="by">By ${escapeHtml(a.author||"Community")} · ${escapeHtml(a.date||"Today")} <span class="badge">Community</span></div><p>${escapeHtml(a.summary||"")}</p><div class="foot"><b>${mins}</b><span class="rd">Read Article →</span></div></div></a>`;
 }
 function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 if(document.getElementById("grid")){

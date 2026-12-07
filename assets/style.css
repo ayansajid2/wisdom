@@ -256,3 +256,14 @@ footer{font-size:13px;color:var(--muted)}
   html{scroll-behavior:auto}
   *{transition:none !important}
 }
+
+/* ---------- real photos (Dec 2026) ---------- */
+.cover-photo{margin:20px 0}
+.cover-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--sand)}
+.cover-photo figcaption{font-size:13px;line-height:1.5;color:var(--muted);margin-top:10px}
+.thumb-photo{min-height:0;padding:0}
+.thumb-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.hero-feature-img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px 12px 0 0}
+.hero-feature a{padding:0 0 28px}
+.hero-feature a>*:not(.hero-feature-img){margin-left:28px;margin-right:28px}
+.hero-feature .pill{margin-top:20px}
