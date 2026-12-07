@@ -32,7 +32,7 @@
 <div class="tabs"><button class="tab active" id="online">✍️ Write online</button><button class="tab" id="uploadtab">📄 Upload a file</button></div>
 <div id="onlinepanel"><div class="editor-tools"><button type="button" id="bold"><b>B</b></button><button type="button" id="italic"><i>I</i></button><span id="wc">0 words · 1 min read</span></div><div class="editor" id="editor" contenteditable="true"></div></div>
 <div id="uploadpanel" style="display:none"><div class="upload"><b>📎 Choose a text or Markdown file</b><p>TXT or MD · up to 3 MB</p><input type="file" id="file" accept=".txt,.md,text/plain"></div></div>
-<form id="form"><div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div><div class="form-grid">
+<form id="form" class="postcard"><div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div><div class="form-grid">
 <div class="field full"><label>Title *</label><input id="title" required maxlength="140" placeholder="Your article title"></div>
 <div class="field"><label>Your name *</label><input id="author" required placeholder="Author name"></div>
 <div class="field"><label>Category *</label><select id="category" required><option value="">Choose a category</option><option>Politics</option><option>Sport</option><option>Technology</option><option>Economy</option><option>Education</option><option>Health</option><option>Lifestyle</option><option>Culture</option><option>Science</option><option>Other</option></select></div>
