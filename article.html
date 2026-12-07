@@ -21,7 +21,11 @@ if(id && SLUGS[id]){ location.replace("articles/"+SLUGS[id]+".html"); }
 </script>
 </head>
 <body>
-<nav><a class="logo" href="index.html">🦉 <span>WIS</span>DOM</a><ul><li><a href="index.html">Home</a></li><li><a href="index.html#cats">Categories</a></li><li><a href="index.html#articles">Articles</a></li><li><a href="index.html#about">About</a></li><li><a href="write.html">✍️ Write</a></li></ul></nav>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="index.html" aria-label="Wisdom Pakistan — home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0b4d2e"/><text x="20" y="28" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="#e9b949" text-anchor="middle">W</text><circle cx="12" cy="10" r="2" fill="#fff"/><circle cx="28" cy="10" r="2" fill="#fff"/></svg><span class="logo-word">WIS<span>DOM</span></span><span class="logo-sub">Pakistan</span></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="index.html#cats">Categories</a></li><li><a href="index.html#articles">Articles</a></li><li><a href="index.html#about">About</a></li><li><a class="nav-cta" href="write.html">Write</a></li></ul></nav>
+</div></header>
 <main class="post" id="post">
 <div class="crumbs"><a href="index.html">Home</a> › Article</div>
 <h1>This article has moved</h1>
@@ -39,9 +43,15 @@ if(id && SLUGS[id]){ location.replace("articles/"+SLUGS[id]+".html"); }
 <li><a href="articles/ai-export-controls-fable-5-mythos-5.html">AI and Export Controls</a></li>
 <li><a href="articles/gold-silver-dollar-price-pakistan-explained.html">Gold, Silver &amp; Dollar</a></li>
 </ul></div>
-<p style="color:var(--muted);font-size:14px">Note: articles written through the Write page and saved only in your browser (localStorage) still open here, as before — they are rendered by JavaScript below. Only the 10 editorial articles above have permanent, indexable pages.</p>
+<p style="color:var(--muted);font-size:14px">Note: submissions sent through the Write page are reviewed first and are <b>not</b> published instantly. Only approved articles get a permanent, indexable page (listed above). Articles saved in this browser only under the old localStorage system — before the review system was added — may still open here in that browser, rendered by JavaScript below; they are not published, not in the sitemap, and not indexed by Google.</p>
 </main>
-<footer>© 2026 Wisdom · Built with care</footer>
+<footer class="site-footer"><div class="footer-inner">
+<div class="footer-brand"><a class="logo" href="index.html"><span class="logo-word">WIS<span>DOM</span></span> <span class="logo-sub">Pakistan</span></a>
+<p>Wisdom is an article site built around one idea: when a story trends, readers deserve context. We note when facts are still developing and point readers to primary sources for live numbers.</p></div>
+<div class="footer-col"><h3>Categories</h3><ul><li><a href="index.html?cat=Politics">Politics</a></li><li><a href="index.html?cat=Sport">Sport</a></li><li><a href="index.html?cat=Technology">Technology</a></li><li><a href="index.html?cat=Economy">Economy</a></li><li><a href="index.html?cat=Culture">Culture</a></li><li><a href="index.html?cat=Science">Science</a></li></ul></div>
+<div class="footer-col"><h3>Explore</h3><ul><li><a href="index.html#articles">All articles</a></li><li><a href="write.html">Write for Wisdom</a></li><li><a href="index.html#about">About Wisdom</a></li><li><a href="sitemap.xml">Sitemap</a></li></ul></div>
+<div class="footer-col"><h3>About</h3><p>Community articles are reviewed by Wisdom before publication. The views expressed are the author&rsquo;s own.</p></div>
+</div><div class="footer-base"><span>&copy; 2026 Wisdom Pakistan &middot; Built with care</span><a href="sitemap.xml">Sitemap</a></div></footer>
 <script src="assets/articles.js"></script><script src="assets/app.js"></script><script>
 (function(){
   var id=new URLSearchParams(location.search).get("id");
@@ -53,7 +63,7 @@ if(id && SLUGS[id]){ location.replace("articles/"+SLUGS[id]+".html"); }
   if(!a) return;
   var esc=function(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
   document.title=a.title+" – Wisdom";
-  document.getElementById("post").innerHTML='<div class="crumbs"><a href="index.html">Home</a> › <a href="index.html#articles">Articles</a> › '+esc(a.category)+'</div><span class="kicker">'+esc(a.category)+'</span> <span class="badge">Community</span><h1>'+esc(a.title)+'</h1><div class="byline"><span>By '+esc(a.author)+'</span><span>'+esc(a.date)+'</span></div><p class="lede">'+esc(a.summary)+'</p><article class="prose">'+(a.body||"").split(/\n\n/).map(function(p){return "<p>"+esc(p)+"</p>"}).join("")+'</article><div class="note">This is a community article saved in this browser only. It was published without editorial review.</div><a class="btn back" href="index.html#articles">← Back to all articles</a>';
+  document.getElementById("post").innerHTML='<div class="crumbs"><a href="index.html">Home</a> › <a href="index.html#articles">Articles</a> › '+esc(a.category)+'</div><span class="kicker">'+esc(a.category)+'</span> <span class="badge">Community</span><h1>'+esc(a.title)+'</h1><div class="byline"><span>By '+esc(a.author)+'</span><span>'+esc(a.date)+'</span></div><p class="lede">'+esc(a.summary)+'</p><article class="prose">'+(a.body||"").split(/\n\n/).map(function(p){return "<p>"+esc(p)+"</p>"}).join("")+'</article><div class="note">This is a community article saved in this browser only under the old system. It was never published and was not reviewed.</div><a class="btn back" href="index.html#articles">← Back to all articles</a>';
 })();
 </script>
 </body></html>
