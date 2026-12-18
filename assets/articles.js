@@ -1,5 +1,25 @@
 window.WISDOM_ARTICLES = [
   {
+    "id": "reko-diq",
+    "category": "Economy",
+    "icon": "⛏️",
+    "title": "Reko Diq, Explained: The Copper-Gold Mine, the Attack, and What It Means for Pakistan",
+    "author": "Wisdom Editorial",
+    "date": "7 Dec 2026",
+    "summary": "One of the world's largest undeveloped copper-gold deposits, a $9 billion project, and an attack that shut it down. What Reko Diq is, who owns it, and what happens next.",
+    "body": "Reko Diq is a copper-gold deposit in Chagai District, Balochistan. Barrick owns 50% and operates it; Balochistan holds 25% and three Pakistani state companies hold 25% combined. Attackers struck the workers' camp on 4–5 December 2026, killing nine people, and operations were suspended. On 15 December gunmen attacked vehicles near Pasni in Gwadar district; the military said 10 civilians and one soldier were killed, and the BLF claimed responsibility."
+  },
+  {
+    "id": "imf",
+    "category": "Economy",
+    "icon": "\uD83C\uDFE6",
+    "title": "IMF Approves $1.2 Billion for Pakistan After 11 December Board Vote \u2014 What It Means",
+    "author": "Wisdom Editorial",
+    "date": "7 Dec 2026",
+    "summary": "The IMF board approved about $1.2 billion for Pakistan on 11 December 2026. What was approved, when the money lands, and what it means for ordinary Pakistanis.",
+    "body": "About $1 billion from the $7 billion Extended Fund Facility and about $205 million from the $1.4 billion Resilience and Sustainability Facility were approved on 11 December 2026, taking total disbursements under the two arrangements to about $6 billion."
+  },
+  {
     "id": "cop31",
     "category": "Science",
     "icon": "🔬",
