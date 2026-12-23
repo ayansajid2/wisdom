@@ -3,11 +3,11 @@ window.WISDOM_ARTICLES = [
     "id": "petrol-price",
     "category": "Economy",
     "icon": "⛽",
-    "title": "Petrol Price in Pakistan Today: Rs301, Diesel Cut to Rs313 on 22 December — Explained",
+    "title": "Petrol Price in Pakistan Today: Rs302, Diesel Stays Rs313 on 23 December — Explained",
     "author": "Wisdom Editorial",
-    "date": "22 Dec 2026",
-    "summary": "OGRA kept petrol at Rs301 and cut diesel to Rs313 per litre for 22 December 2026. What changed, and when prices move next.",
-    "body": "Petrol is Rs301 per litre and high-speed diesel is Rs313 per litre on 22 December 2026, after diesel was cut by Re1. Notified rates are ex-depot maximums; remote pumps may add secondary freight."
+    "date": "23 Dec 2026",
+    "summary": "OGRA raised petrol by Re1 to Rs302 and kept diesel at Rs313 per litre for 23 December 2026. What changed, and when prices move next.",
+    "body": "Petrol is Rs302 per litre and high-speed diesel is Rs313 per litre on 23 December 2026, after petrol rose by Re1. Notified rates are ex-depot maximums; remote pumps may add secondary freight."
   },
   {
     "id": "reko-diq",
