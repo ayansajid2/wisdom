@@ -10,6 +10,66 @@ window.WISDOM_ARTICLES = [
     "body": "Petrol is Rs302 per litre and high-speed diesel is Rs313 per litre on 23 December 2026, after petrol rose by Re1. Notified rates are ex-depot maximums; remote pumps may add secondary freight."
   },
   {
+    "id": "raast",
+    "category": "Economy",
+    "icon": "💸",
+    "title": "Raast, IBFT, JazzCash and Easypaisa: How Money Moves in Pakistan, Explained",
+    "author": "Wisdom Editorial",
+    "date": "9 Dec 2026",
+    "summary": "Send money to a mobile number, free, in seconds — that is Raast. How it compares with IBFT, JazzCash and Easypaisa, what each costs, and what to do when a transfer goes wrong.",
+    "body": "Raast is the State Bank of Pakistan's instant payment system: send to a mobile number, free, settled in seconds, 24/7. In January–March 2026 it moved 742 million transactions worth Rs 23.27 trillion. IBFT on 1LINK is free up to Rs 25,000 a month, then at most 0.1% or Rs 200. JazzCash and Easypaisa have about 60 million and 59 million registered users between them."
+  },
+  {
+    "id": "mohenjo-daro",
+    "category": "Culture",
+    "icon": "🏛️",
+    "title": "Mohenjo-daro, Explained: The 4,500-Year-Old Planned City in Pakistan",
+    "author": "Wisdom Editorial",
+    "date": "9 Dec 2026",
+    "summary": "A city built 4,500 years ago with covered drains, standardised bricks and a Great Bath — and a script nobody has ever read. Mohenjo-daro, explained.",
+    "body": "Mohenjo-daro was built around 2600–2500 BCE on the Indus in Sindh, one of the largest cities of the ancient world, home to perhaps 35,000 to 40,000 people. Its grid streets, covered drains, standardised bricks and the Great Bath still impress engineers. The Indus script has never been deciphered, and the city was abandoned around 1900 BCE, most likely as rivers dried and the monsoon weakened."
+  },
+  {
+    "id": "electricity-bill",
+    "category": "Economy",
+    "icon": "💡",
+    "title": "Why Is My Electricity Bill So High? Protected vs Unprotected, Explained",
+    "author": "Wisdom Editorial",
+    "date": "9 Dec 2026",
+    "summary": "Your bill was Rs 3,500 last month and Rs 8,000 this month, for almost the same electricity. The 200-unit cliff, the new Rs 1.19 charge, and what actually lowers the next bill.",
+    "body": "Use 201 units instead of 200 and your whole bill is repriced at unprotected rates: about Rs 8,128 instead of about Rs 3,506, and you stay unprotected for six months. NEPRA's quarterly adjustment rises to Rs 1.1948 a unit on December 2026–February 2027 bills. The three levers are guarding the 200-unit line, fixing always-on loads, and sizing solar to daytime use."
+  },
+  {
+    "id": "smog",
+    "category": "Science",
+    "icon": "🌫️",
+    "title": "Why Lahore Smog Returns Every Winter — Causes, AQI, and What Actually Helps",
+    "author": "Wisdom Editorial",
+    "date": "7 Dec 2026",
+    "summary": "Lahore hit AQI 655 on 4 December 2026. Why the smog returns every winter, where it comes from, and what actually helps on a bad day.",
+    "body": "Lahore was the world's most polluted major city on 1, 2 and 4 December 2026, with the AQI hitting 655 on 4 December. Winter temperature inversions trap pollution near the ground, and the main sources are inside the city: homes, vehicles, industry and brick kilns. Air pollution costs Pakistan about 128,000 premature deaths a year."
+  },
+  {
+    "id": "solar",
+    "category": "Economy",
+    "icon": "☀️",
+    "title": "Solar in Pakistan After Net Billing: Is Rooftop Solar Still Worth It in 2026?",
+    "author": "Wisdom Editorial",
+    "date": "7 Dec 2026",
+    "summary": "New solar connections are now paid Rs 8.13 a unit for exported power instead of the full retail tariff. What changed, who keeps the old rate, and whether panels are still worth it.",
+    "body": "NEPRA's Prosumer Regulations 2026, in force from 9 February 2026, replaced net metering with net billing for new connections: exports are paid at the national average energy purchase price, Rs 8.13 a unit, while imports still cost the full retail tariff. Existing customers keep the old rate until their agreements expire."
+  },
+  {
+    "id": "water-crisis",
+    "category": "Science",
+    "icon": "💧",
+    "title": "Pakistan's Water Crisis, Explained: The Indus, the Treaty, and Why the Taps Run Dry",
+    "author": "Wisdom Editorial",
+    "date": "7 Dec 2026",
+    "summary": "Pakistan's water per person has fallen from 5,260 cubic metres in 1951 to roughly 850 today. Why the Indus is under strain, what the treaty freeze means, and what would actually help.",
+    "body": "Pakistan has gone from water abundance to water scarcity in one lifetime. Agriculture uses about 94% of withdrawals, 35–40% of irrigation water is lost in transit, storage covers only about 30 days, and the Indus Waters Treaty was put in abeyance in April 2025."
+  },
+  {
     "id": "reko-diq",
     "category": "Economy",
     "icon": "⛏️",
