@@ -307,3 +307,85 @@ footer{font-size:13px;color:var(--muted)}
   html{scroll-behavior:auto}
   *{transition:none !important}
 }
+
+/* ============================================================
+   Magenta + 22 edition — 25 Dec 2026 (preview, not live)
+   Shakeel's lucky colour (magenta) and lucky number (22),
+   woven into the vintage parchment design. CSS-only: no
+   content, URL, SEO or rate text changed.
+   Deep magenta #b0006d carries text (5.26:1 on paper, AA);
+   bright magenta is decorative only.
+   ============================================================ */
+:root{
+  --stamp:#b0006d;        /* deep magenta — text-safe accent */
+  --stamp-soft:#c2187a;   /* hover magenta */
+  --focus:#b0006d;
+  --magenta:#e0218a;      /* bright magenta — decorative */
+  --magenta-hot:#ff00bf;  /* pure magenta — tiny accents only */
+  --magenta-tint:rgba(224,33,138,.10);
+  --magenta-line:rgba(176,0,109,.45);
+}
+::selection{background:var(--magenta);color:#fff}
+/* 22 in the masthead and footer logo, on every page */
+.logo-sub::after{content:" \00b7 22";color:var(--stamp);font-weight:800}
+.logo-mark rect{fill:var(--stamp)}
+.site-header{border-bottom:3px double var(--magenta-line)}
+.topline b{color:#ff7ac8}
+.topline::after{content:" \00b7 22";color:#ff7ac8;font-weight:700}
+/* Section rules: 122px wide, magenta double rule */
+.section-title::after{width:122px;border-top-color:var(--stamp);border-bottom-color:var(--magenta)}
+.eyebrow::before{content:"22 \00b7 ";color:var(--magenta)}
+.under{box-shadow:inset 0 -10px 0 rgba(224,33,138,.30)}
+/* Buttons keep their 22px side padding — now on purpose */
+.btn{padding:12px 22px;box-shadow:2px 2px 0 rgba(176,0,109,.35)}
+.btn.ghost:hover{background:var(--magenta-tint)}
+/* Hero / CTA dark panels get magenta light */
+.hero-feature .pill{color:#ff7ac8;border-color:var(--magenta)}
+.hero-feature-word{color:#ff7ac8}
+.hero-feature .rd{color:#ff7ac8}
+.stamp{color:#ff7ac8;border-color:var(--magenta)}
+.cta .btn{background:var(--magenta);border-color:var(--magenta);color:#fff}
+.cta .btn:hover{background:var(--stamp-soft);color:#fff}
+/* Search + categories */
+.search-bar input:focus{border-color:var(--stamp);outline-color:rgba(224,33,138,.30)}
+.cat:hover{border-color:var(--magenta)}
+/* Cards: magenta typographic covers + magenta hover lift */
+.thumb{background:linear-gradient(150deg,#7a004a,#b0006d 55%,#e0218a) !important}
+.card:nth-child(3n+2) .thumb{background:linear-gradient(150deg,#5c0038,#8f0058 55%,#c2187a) !important}
+.card:nth-child(3n) .thumb{background:linear-gradient(150deg,#8f0058,#c2187a 55%,#ff4fa3) !important}
+.card:hover{border-color:var(--magenta);box-shadow:4px 8px 18px rgba(176,0,109,.28)}
+.cb{padding:22px 22px 16px;border-top-color:var(--magenta-line)}
+.badge{background:var(--magenta-tint);color:var(--stamp);border-color:var(--magenta-line)}
+.thumb-photo{border-bottom-color:var(--magenta-line)}
+.thumb-photo img,.cover-photo,.cover-photo img{border-color:rgba(176,0,109,.35)}
+.cover-photo{box-shadow:3px 4px 0 rgba(176,0,109,.30)}
+/* Footer */
+.site-footer{border-top:3px double var(--magenta-line)}
+.footer-base>span::after{content:" \00b7 Our lucky number: 22";color:var(--stamp);font-weight:700}
+/* Article pages */
+.progress span{background:linear-gradient(90deg,var(--stamp),var(--magenta),var(--magenta-hot))}
+.cover{background:linear-gradient(150deg,#7a004a,#b0006d 55%,#e0218a) !important}
+.cover::after{content:"22";position:absolute;right:22px;bottom:10px;font-family:var(--type);font-size:22px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.75)}
+.prose h2{border-bottom:2px solid var(--magenta-line)}
+.toc{border-left:4px double var(--magenta);padding:18px 22px}
+.takeaways{border-color:var(--magenta-line);box-shadow:2px 3px 0 rgba(176,0,109,.25);padding:20px 22px}
+.takeaways h2::before{content:"22 \00b7 ";color:var(--magenta)}
+.faq p{border-left:3px solid var(--magenta-line)}
+.chip{border-color:var(--magenta-line);color:var(--stamp)}
+.share button:hover,.share a:hover{border-color:var(--magenta);color:var(--stamp);background:var(--magenta-tint)}
+.related{border-top:3px double var(--magenta-line)}
+.next-article{border-left:5px double var(--magenta)}
+.next-article:hover{border-color:var(--magenta)}
+.notice{background:#f9e3ef;border-color:var(--magenta-line);color:#6d1447;margin:22px 0}
+.step-num{background:var(--stamp)}
+.tab.active{background:var(--magenta-tint);border-color:var(--magenta);color:var(--stamp)}
+.postcard{box-shadow:3px 4px 0 rgba(176,0,109,.30)}
+.postcard::after{content:"AIR MAIL \00b7 WISDOM \00b7 22";color:var(--stamp);border-color:var(--stamp)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--stamp);outline-color:rgba(224,33,138,.30)}
+.value{border-top:3px double var(--magenta-line);padding:22px}
+.head{border-bottom:3px double var(--magenta-line)}
+.outline:hover{background:var(--magenta-tint)}
+@media(max-width:760px){
+  .cb{padding:18px 22px 14px}
+  .cover::after{right:16px;font-size:18px}
+}
